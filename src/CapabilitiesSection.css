@@ -1,0 +1,302 @@
+/* CapabilitiesSection.css */
+.capabilities-section {
+  background: #000000;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.capabilities-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0, 217, 255, 0.05) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.capabilities-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+/* Capability Row */
+.capability-row {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  position: relative;
+}
+
+.capability-row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Capability Content */
+.capability-content {
+  flex: 1;
+  max-width: 500px;
+}
+
+.capability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 165, 0, 0.15));
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 30px;
+  padding: 0.5rem 1.25rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.capability-badge:hover {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 165, 0, 0.25));
+  border-color: rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.badge-icon {
+  font-size: 1.125rem;
+}
+
+.badge-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffd700;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.capability-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.capability-description {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Capability Image */
+.capability-image {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(0, 217, 255, 0.1);
+  transition: all 0.4s ease;
+  background: rgba(10, 10, 25, 0.3);
+}
+
+.dashboard-img:hover {
+  transform: scale(1.02) translateY(-5px);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(0, 217, 255, 0.2);
+  border-color: rgba(0, 217, 255, 0.3);
+}
+
+/* Glow effect on images */
+.capability-image::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.capability-image:hover::before {
+  opacity: 1;
+}
+
+/* Decorative elements */
+.capability-content::before {
+  content: '';
+  position: absolute;
+  left: -100px;
+  top: 50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+  filter: blur(50px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.capability-row-reverse .capability-content::before {
+  left: auto;
+  right: -100px;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .capabilities-container {
+    gap: 5rem;
+  }
+
+  .capability-row {
+    gap: 3rem;
+  }
+
+  .capability-title {
+    font-size: 2rem;
+  }
+
+  .capability-description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .capabilities-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .capabilities-container {
+    gap: 4rem;
+  }
+
+  .capability-row,
+  .capability-row-reverse {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .capability-content {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .capability-badge {
+    justify-content: center;
+  }
+
+  .capability-title {
+    font-size: 1.75rem;
+  }
+
+  .capability-description {
+    font-size: 0.9375rem;
+  }
+
+  .dashboard-img {
+    max-width: 100%;
+  }
+
+  .capability-content::before {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .capabilities-section {
+    padding: 3rem 1rem;
+  }
+
+  .capabilities-container {
+    gap: 3rem;
+  }
+
+  .capability-title {
+    font-size: 1.5rem;
+  }
+
+  .capability-description {
+    font-size: 0.875rem;
+  }
+
+  .capability-badge {
+    padding: 0.5rem 1rem;
+  }
+
+  .badge-text {
+    font-size: 0.8125rem;
+  }
+
+  .badge-icon {
+    font-size: 1rem;
+  }
+}
+
+/* Animation on scroll */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.capability-row {
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* Stagger animation for multiple capabilities */
+.capability-row:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.capability-row:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.capability-row:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* Image border glow animation */
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(0, 217, 255, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.5),
+      0 0 40px rgba(255, 215, 0, 0.15);
+  }
+}
+
+.dashboard-img {
+  animation: borderGlow 4s ease-in-out infinite;
+}
